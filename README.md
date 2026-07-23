@@ -245,6 +245,33 @@ Feature: Product Return
     And the Sales service returns a return failure to the Consumer indicating refund failed
 ```
 
+### 技術層級測試情境(出自測試案例階段)
+- STOCK-H-01 — Successfully query stock for a product with available units
+- STOCK-H-02 — Successfully query stock for a product with zero units
+- STOCK-E-01 — Query stock for a product that does not exist in the catalogue
+- STOCK-N-01 — Query stock when the Inventory service is unavailable
+- STOCK-N-02 — Query stock when the Sales service is unavailable
+- STOCK-N-03 — Query stock with an empty product name
+- PURCH-H-01 — Successfully purchase a single unit of iPhone 17
+- PURCH-H-02 — Successfully purchase multiple units of iPhone 17
+- PURCH-E-01 — Purchase quantity exactly equals available stock
+- PURCH-E-02 — Purchase quantity exceeds available stock by exactly one unit
+- PURCH-E-03 — Pre-authorisation step is enforced before stock check
+- PURCH-E-04 — Stock is not deducted when the charge step fails after stock confirmation
+- PURCH-N-01 — Purchase fails because pre-authorisation is declined
+- PURCH-N-02 — Purchase fails because stock is insufficient
+- PURCH-N-03 — Purchase fails because the charge step is declined after stock confirmation
+- PURCH-N-04 — Purchase request with zero quantity is rejected
+- PURCH-N-05 — Purchase fails because the Account service is unavailable during pre-authorisation
+- PURCH-N-06 — Purchase fails because the Inventory service is unavailable during stock check
+- PURCH-N-07 — Purchase fails because the Account service is unavailable during the charge step
+- RETN-H-01 — Successfully return a single previously purchased unit of iPhone 17
+- RETN-N-01 — Return fails because the Account service declines the refund
+- RETN-N-02 — Return fails because the Inventory service fails to increment stock
+- RETN-N-03 — Return fails because the Account service is unavailable
+- RETN-N-04 — Return fails because the Inventory service is unavailable
+- RETN-N-05 — Return request with zero quantity is rejected
+
 ## 6. 建置與執行
 
 產出的後端為三層式 Java(Controller / Service / Repository)+ 單元測試:
